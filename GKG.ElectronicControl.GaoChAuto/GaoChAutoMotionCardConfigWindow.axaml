@@ -1,0 +1,63 @@
+<ds:GfWindow xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:ds="using:Griffins.DesighSystemControl.Controls"
+			 x:Class="GKG.ElectronicControl.GaoChAutoMotionCardConfigWindow"
+			 Title="高川运控卡参数"
+			 SizeToContent="WidthAndHeight"
+			 WindowStartupLocation="CenterOwner"
+			 CanResize="False"
+			 MinWidth="360"
+			 IsMinimizeButtonVisible="False"
+			 IsMaximizeButtonVisible="False">
+  <Grid Margin="16"
+		RowDefinitions="Auto,Auto,Auto,Auto"
+		ColumnDefinitions="150,*">
+	<ds:GfTextBlock Grid.Row="0"
+					Grid.Column="0"
+					Margin="0,0,12,12"
+					VerticalAlignment="Center"
+					Text="轴数量" />
+	<ds:GfTextBox Grid.Row="0"
+				  Grid.Column="1"
+				  Margin="0,0,0,12"
+				  IsFillWidth="True"
+				  Text="{Binding AxisCount}" />
+
+	<ds:GfTextBlock Grid.Row="1"
+					Grid.Column="0"
+					Margin="0,0,12,12"
+					VerticalAlignment="Center"
+					Text="模拟量通道数量" />
+	<ds:GfTextBox Grid.Row="1"
+				  Grid.Column="1"
+				  Margin="0,0,0,12"
+				  IsFillWidth="True"
+				  Text="{Binding AnalogChannelCount}" />
+
+	<ds:GfTextBlock Grid.Row="2"
+					Grid.Column="0"
+					Margin="0,0,12,0"
+					VerticalAlignment="Center"
+					Text="状态量通道数量" />
+	<ds:GfTextBox Grid.Row="2"
+				  Grid.Column="1"
+				  IsFillWidth="True"
+				  Text="{Binding StateChannelCount}" />
+
+	<StackPanel Grid.Row="3"
+				Grid.ColumnSpan="2"
+				Margin="0,16,0,0"
+				HorizontalAlignment="Right"
+				Orientation="Horizontal"
+				Spacing="8">
+	  <ds:GfButton Command="{Binding ConfirmCommand}"
+				   CommandParameter="{Binding $parent[Window]}"
+				   Intent="Brand"
+				   Content="确定" />
+	  <ds:GfButton Command="{Binding CancelCommand}"
+				   CommandParameter="{Binding $parent[Window]}"
+				   Intent="Secondary"
+				   Content="取消" />
+	</StackPanel>
+  </Grid>
+</ds:GfWindow>

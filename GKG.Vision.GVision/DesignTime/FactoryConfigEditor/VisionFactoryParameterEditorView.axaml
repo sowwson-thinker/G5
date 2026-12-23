@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 x:Class="GKG.Vision.VisionFactoryParameterEditorView">
+  <StackPanel Margin="12" Spacing="8">
+	<TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" />
+	<TextBlock Text="相机分辨率与画面类型配置" />
+	<StackPanel Orientation="Horizontal" Spacing="8">
+	  <TextBlock Text="相机分辨率：" VerticalAlignment="Center" Width="100" />
+	  <ComboBox x:Name="ResolutionComboBox"
+				ItemsSource="{Binding Resolutions}"
+				SelectedItem="{Binding SelectedResolution, Mode=TwoWay}"
+				MinWidth="160"
+				HorizontalAlignment="Left" />
+	</StackPanel>
+	<StackPanel Orientation="Horizontal" Spacing="8">
+	  <TextBlock Text="画面类型：" VerticalAlignment="Center" Width="100" />
+	  <ComboBox x:Name="ColorModeComboBox"
+				ItemsSource="{Binding ColorModes}"
+				SelectedItem="{Binding SelectedColorMode, Mode=TwoWay}"
+				MinWidth="160"
+				HorizontalAlignment="Left" />
+	</StackPanel>
+	<Button x:Name="ApplyButton" Content="应用出厂配置" HorizontalAlignment="Left" />
+  </StackPanel>
+</UserControl>

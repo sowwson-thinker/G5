@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Company>GKG</Company>
+    <Copyright>Copyright © GKG 2026</Copyright>
+    <AssemblyVersion>1.0.0.1</AssemblyVersion>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>F:\Griffins7.1\Dlls\GKG</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="debug.log" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <Reference Include="Sygole.HFModbus">
+      <HintPath>lib\Sygole.HFModbus.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Update="lib\Sygole.HFModbus.dll">
+      <Pack>true</Pack>
+      <PackagePath>lib/net9.0/Sygole.HFModbus.dll</PackagePath>
+      <Visible>false</Visible>
+    </None>
+  </ItemGroup>
+
+</Project>

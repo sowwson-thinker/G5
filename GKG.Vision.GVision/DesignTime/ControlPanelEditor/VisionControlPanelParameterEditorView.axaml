@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:ui="clr-namespace:Griffins.DesighSystemControl.Controls;assembly=Griffins.DesighSystemControl"
+			 x:Class="GKG.Vision.VisionControlPanelParameterEditorView"
+			 ClipToBounds="True"
+			 HorizontalAlignment="Stretch"
+			 VerticalAlignment="Stretch">
+	<ui:GfBorder Padding="{StaticResource spacer-16}"
+				 BorderBrush="{DynamicResource border-neutral-l1}"
+				 BorderThickness="{StaticResource stroke-thin}"
+				 CornerRadius="{StaticResource radius-8}">
+		<StackPanel Spacing="16" Orientation="Vertical">
+			<StackPanel Spacing="4" Orientation="Vertical">
+				<ui:GfTextBlock Size="HeadingXs"
+								Text="{Binding Title}" />
+				<ui:GfTextBlock Size="BodySm"
+								Intent="Secondary"
+								Text="控制面板参数（曝光值 / 曝光增益 / 对比度）" />
+			</StackPanel>
+
+			<ui:GfBorder Height="1"
+						 BorderBrush="{DynamicResource border-neutral-l1}"
+						 BorderThickness="0,1,0,0" />
+
+			<Grid ColumnDefinitions="110,*"
+				  RowDefinitions="Auto,Auto,Auto"
+				  RowSpacing="12"
+				  ColumnSpacing="12">
+				<ui:GfTextBlock Grid.Row="0"
+								Grid.Column="0"
+								Size="BodyBase"
+								Text="曝光值"
+								VerticalAlignment="Center" />
+				<ui:GfTextBox Grid.Row="0"
+							  Grid.Column="1"
+							  Size="Medium"
+							  IsFillWidth="True"
+							  Watermark="请输入曝光值"
+							  Text="{Binding ExposureValue, Mode=TwoWay}" />
+
+				<ui:GfTextBlock Grid.Row="1"
+								Grid.Column="0"
+								Size="BodyBase"
+								Text="曝光增益"
+								VerticalAlignment="Center" />
+				<ui:GfTextBox Grid.Row="1"
+							  Grid.Column="1"
+							  Size="Medium"
+							  IsFillWidth="True"
+							  Watermark="请输入曝光增益"
+							  Text="{Binding ExposureGain, Mode=TwoWay}" />
+
+				<ui:GfTextBlock Grid.Row="2"
+								Grid.Column="0"
+								Size="BodyBase"
+								Text="对比度"
+								VerticalAlignment="Center" />
+				<ui:GfTextBox Grid.Row="2"
+							  Grid.Column="1"
+							  Size="Medium"
+							  IsFillWidth="True"
+							  Watermark="请输入对比度"
+							  Text="{Binding ContrastValue, Mode=TwoWay}" />
+			</Grid>
+
+			<ui:GfBorder Height="1"
+						 BorderBrush="{DynamicResource border-neutral-l1}"
+						 BorderThickness="0,1,0,0" />
+
+			<ui:GfButton x:Name="ApplyButton" 
+						 Content="应用控制面板配置"
+						 Intent="Brand"
+						 Size="Medium"
+						 HorizontalAlignment="Left" />
+		</StackPanel>
+	</ui:GfBorder>
+</UserControl>

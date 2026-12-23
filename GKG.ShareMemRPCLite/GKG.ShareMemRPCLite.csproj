@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    兼容用的 .NET 9 构建入口。
+    通信库的唯一源码已在 basic-library\ShareMemRPCLite 内（与对方的正式仓库布局一致），
+    本工程不再保存源码副本，只引用同一批源文件，避免出现两套会互相覆盖的同名 DLL。
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>8.0</LangVersion>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ShareMemRPCLite</RootNamespace>
+    <AssemblyName>GKG.ShareMemRPCLite</AssemblyName>
+    <PackageId>GKG.ShareMemRPCLite</PackageId>
+    <Version>2.0.0</Version>
+    <Authors>GKG</Authors>
+    <Description>用于 GVision 共享内存 RPC 通信的轻量级客户端库。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ShareMemRPCLite\CallGVision.cs" />
+    <Compile Include="..\ShareMemRPCLite\EventArgs.cs" />
+    <Compile Include="..\ShareMemRPCLite\GVisionRealtimeBitmapClient.cs" />
+    <Compile Include="..\ShareMemRPCLite\Net9AssemblyInfo.cs" />
+    <Compile Include="..\ShareMemRPCLite\Properties\AssemblyInfo.cs" />
+    <Compile Include="..\ShareMemRPCLite\RpcFuncServer.cs" />
+    <Compile Include="..\ShareMemRPCLite\RpcProtocol.cs" />
+    <Compile Include="..\ShareMemRPCLite\ShareMemBaseMgr.cs" />
+    <Compile Include="..\ShareMemRPCLite\StructBase.cs" />
+    <Compile Include="..\ShareMemRPCLite\UnitShareMem.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.9" />
+  </ItemGroup>
+
+</Project>

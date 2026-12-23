@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	  <OutputPath>F:\Griffins7.1\Dlls\GKG</OutputPath>
+	  <Private>False</Private>
+	  <Company>GKG</Company>
+	  <Copyright>Copyright © GKG 2026</Copyright>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GKG.ElectronicControl" Version="1.0.0" />
+    <PackageReference Include="GKG.ElectronicControl.RFID" Version="1.0.0" />
+    <PackageReference Include="GKG.Maths" Version="1.0.0" />
+    <PackageReference Include="GKG.Robot" Version="1.0.0" />
+    <PackageReference Include="Griffins.ImeIOT.Generic" Version="7.1.0" />
+    <PackageReference Include="Griffins.PF.Server" Version="7.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GKG.Robot\GKG.Robot.csproj" />
+    <ProjectReference Include="..\GKG.Vision\GKG.Vision.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="设备控制命令\IO\" />
+  </ItemGroup>
+
+</Project>

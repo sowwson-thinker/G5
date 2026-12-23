@@ -1,0 +1,50 @@
+<ds:GfWindow xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:ds="using:Griffins.DesighSystemControl.Controls"
+			 x:Class="GKG.ElectronicControl.Leadshine.LeadshineMotionCardConfigWindow"
+			 Title="雷赛 3C00 运控卡参数"
+			 Width="780" Height="430"
+			 MinWidth="720" MinHeight="380"
+			 WindowStartupLocation="CenterOwner"
+			 CanResize="True">
+  <Grid Margin="14" RowDefinitions="Auto,Auto,*,Auto">
+	<Grid Grid.Row="0" ColumnDefinitions="160,120,160,120" RowDefinitions="Auto,Auto,Auto,Auto" HorizontalAlignment="Left">
+	  <ds:GfTextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,8,8" VerticalAlignment="Center" Text="卡号" />
+	  <ds:GfTextBox    Grid.Row="0" Grid.Column="1" Margin="0,0,16,8" IsFillWidth="True" Text="{Binding CardNo, Mode=TwoWay}" />
+	  <ds:GfTextBlock Grid.Row="0" Grid.Column="2" Margin="0,0,8,8" VerticalAlignment="Center" Text="轴数量" />
+	  <ds:GfTextBox    Grid.Row="0" Grid.Column="3" IsFillWidth="True" Text="{Binding AxisCount, Mode=TwoWay}" />
+
+	  <ds:GfTextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,8,8" VerticalAlignment="Center" Text="本地输入点数 (D_)" />
+	  <ds:GfTextBox    Grid.Row="1" Grid.Column="1" Margin="0,0,16,8" IsFillWidth="True" Text="{Binding LocalInputCount, Mode=TwoWay}" />
+	  <ds:GfTextBlock Grid.Row="1" Grid.Column="2" Margin="0,0,8,8" VerticalAlignment="Center" Text="本地输出点数 (D_)" />
+	  <ds:GfTextBox    Grid.Row="1" Grid.Column="3" IsFillWidth="True" Text="{Binding LocalOutputCount, Mode=TwoWay}" />
+
+	  <ds:GfTextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,8,8" VerticalAlignment="Center" Text="CAN 扩展节点数" />
+	  <ds:GfTextBox    Grid.Row="2" Grid.Column="1" Margin="0,0,16,8" IsFillWidth="True" Text="{Binding CanNodeCount, Mode=TwoWay}" />
+	  <ds:GfTextBlock Grid.Row="2" Grid.Column="2" Margin="0,0,8,8" VerticalAlignment="Center" Text="AD 通道数量" />
+	  <ds:GfTextBox    Grid.Row="2" Grid.Column="3" IsFillWidth="True" Text="{Binding AnalogChannelCount, Mode=TwoWay}" />
+
+	  <ds:GfTextBlock Grid.Row="3" Grid.Column="0" Margin="0,0,8,0" VerticalAlignment="Center" Text="AD 所在 CAN 节点" />
+	  <ds:GfTextBox    Grid.Row="3" Grid.Column="1" Margin="0,0,16,0" IsFillWidth="True" Text="{Binding AnalogNodeId, Mode=TwoWay}" />
+	</Grid>
+
+	<ds:GfBorder Grid.Row="1" Margin="0,12,0,0" Padding="10" CornerRadius="6">
+	  <StackPanel Spacing="4">
+		<ds:GfTextBlock Text="说明：" Size="BodySmStrong" />
+		<ds:GfTextBlock TextWrapping="Wrap" Intent="Secondary" Text="标准运动参数（脉冲比、回零模式/速度、软限位、脉冲/编码器模式）请在“电气管理 → 轴配置”中设置。" />
+		<ds:GfTextBlock TextWrapping="Wrap" Intent="Secondary" Text="厂商扩展参数（S 曲线、伺服使能点、EL/EMG、ALM/INP、原点极性、回零模式覆盖）请在“电气管理 → 轴配置 → 轴驱动高级参数”中设置。" />
+	  </StackPanel>
+	</ds:GfBorder>
+
+	<StackPanel Grid.Row="3" Margin="0,12,0,0" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+	  <ds:GfButton Command="{Binding ConfirmCommand}"
+				   CommandParameter="{Binding $parent[Window]}"
+				   Intent="Brand"
+				   Content="确定" />
+	  <ds:GfButton Command="{Binding CancelCommand}"
+				   CommandParameter="{Binding $parent[Window]}"
+				   Intent="Secondary"
+				   Content="取消" />
+	</StackPanel>
+  </Grid>
+</ds:GfWindow>

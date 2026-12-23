@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 对方工程目标为 net9.0-windows；本仓库统一为 net9.0。 -->
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>8.0</LangVersion>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ShareMemRPCLite</RootNamespace>
+    <AssemblyName>GKG.ShareMemRPCLite</AssemblyName>
+    <PackageId>GKG.ShareMemRPCLite</PackageId>
+    <Version>2.0.0</Version>
+    <Authors>GKG</Authors>
+    <Description>用于 GVision 共享内存 RPC 通信的轻量级客户端库。</Description>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$(MSBuildProjectDirectory)\artifacts\packages\</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <!-- 对方工程使用 10.0.5；本仓库与 GKG.Vision 保持一致使用 9.0.9。 -->
+    <PackageReference Include="System.Drawing.Common" Version="9.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <None Update="PROTOCOL.md" Pack="true" PackagePath="" />
+    <None Update="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

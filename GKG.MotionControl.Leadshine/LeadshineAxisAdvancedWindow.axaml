@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GKG.ElectronicControl.Leadshine.LeadshineAxisAdvancedWindow"
+        Title="轴驱动高级参数 - 雷赛 3C00"
+        Width="640" Height="640"
+        MinWidth="560" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True">
+  <Grid Margin="16" RowDefinitions="*,Auto">
+    <ScrollViewer Grid.Row="0">
+      <Grid ColumnDefinitions="230,330" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="回零模式覆盖 (-1=用平台轴配置)" />
+        <TextBox   Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" Text="{Binding HomingModeOverride, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="回零速度模式 (0 低速 / 1 高速)" />
+        <TextBox   Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" Text="{Binding HomingVelocityMode, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="原点信号高电平有效" />
+        <CheckBox  Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding HomeHighValid, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="启用软限位" />
+        <CheckBox  Grid.Row="3" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding SoftLimitEnabled, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="S 曲线时间 (s)" />
+        <TextBox   Grid.Row="4" Grid.Column="1" Margin="0,0,0,8" Text="{Binding SCurveTime, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="伺服使能输出点 (D_/C_)" />
+        <TextBox   Grid.Row="5" Grid.Column="1" Margin="0,0,0,8" Text="{Binding ServoOutput, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="硬限位有效" />
+        <CheckBox  Grid.Row="6" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding ElValid, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="7" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="硬限位高电平有效" />
+        <CheckBox  Grid.Row="7" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding ElHighValid, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="8" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="硬限位停止方式 (0 立即 / 1 减速)" />
+        <TextBox   Grid.Row="8" Grid.Column="1" Margin="0,0,0,8" Text="{Binding ElStopMode, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="9" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="急停有效" />
+        <CheckBox  Grid.Row="9" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding EmgValid, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="10" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="急停高电平有效" />
+        <CheckBox  Grid.Row="10" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding EmgHighValid, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="11" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="报警信号有效" />
+        <CheckBox  Grid.Row="11" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding AlmValid, Mode=TwoWay}" />
+
+        <TextBlock Grid.Row="12" Grid.Column="0" Margin="0,4,8,8" VerticalAlignment="Center" Text="到位信号有效" />
+        <CheckBox  Grid.Row="12" Grid.Column="1" Margin="0,0,0,8" IsChecked="{Binding InpValid, Mode=TwoWay}" />
+      </Grid>
+    </ScrollViewer>
+    <StackPanel Grid.Row="1" Margin="0,12,0,0" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+      <Button Width="80" Content="确定" Click="Confirm_Click" />
+      <Button Width="80" Content="取消" Click="Cancel_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

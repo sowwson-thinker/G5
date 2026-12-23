@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+    <VisionPluginDeployPath>F:\Griffins7.1\Bin\Share\Vision\</VisionPluginDeployPath>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	  <OutputPath>F:\Griffins7.1\Bin\Share\Vision</OutputPath>
+	  <Private>False</Private>
+	  <Company>GKG</Company>
+	  <Copyright>Copyright © GKG 2026</Copyright>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+  </PropertyGroup>
+	
+	<ItemGroup>
+	  <None Remove="Assets\Images\7777.jpg" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.11" />
+    <PackageReference Include="GKG" Version="1.0.0" />
+    <PackageReference Include="GKG.ElectronicControl" Version="1.0.0" />
+    <PackageReference Include="GKG.UI" Version="1.0.0.1" />
+    <PackageReference Include="GKG.Vision" Version="1.0.0" />
+    <PackageReference Include="Griffins.DesighSystemControl" Version="7.1.0" />
+    <PackageReference Include="Griffins.ImeIOT.Generic" Version="7.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Images\" />
+  </ItemGroup>
+
+  <Target Name="DeployVisionPlugin" AfterTargets="Build">
+    <MakeDir Directories="$(VisionPluginDeployPath)" />
+    <ItemGroup>
+      <VisionPluginDeployFiles Include="$(OutputPath)**\*.*" Exclude="$(OutputPath)ref\**\*.*;$(OutputPath)*.deps.json;$(OutputPath)*.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(VisionPluginDeployFiles)" DestinationFiles="@(VisionPluginDeployFiles->'$(VisionPluginDeployPath)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

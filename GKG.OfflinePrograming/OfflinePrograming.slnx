@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../GKG.Command/GKG.Command.csproj" Id="65753d74-de0b-4210-aa46-458ca8678e87" />
+  <Project Path="GKG.OfflinePrograming.csproj" />
+</Solution>

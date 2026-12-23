@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <Company>GKG</Company>
+	  <Copyright>Copyright © GKG 2026</Copyright>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+	  <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <OutputPath>F:\Griffins7.1\Dlls\GKG</OutputPath>
+	  <AssemblyDescription>GKG通用类型活动定义</AssemblyDescription>
+	  <AssemblyTitle>GKG通用类型活动定义</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Griffins.ImeIOT" Version="7.1.0" />
+    <PackageReference Include="Griffins.ImeIOT.OLP" Version="7.1.0" />
+    <PackageReference Include="Griffins.Map2" Version="7.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GKG.Robot\GKG.Robot.csproj" />
+    <ProjectReference Include="..\GKG.Vision\GKG.Vision.csproj" />
+    <ProjectReference Include="..\GKG\GKG.csproj" />
+  </ItemGroup>
+
+</Project>

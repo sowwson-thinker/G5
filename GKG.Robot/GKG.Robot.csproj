@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <OutputPath>F:\Griffins7.1\Dlls\GKG</OutputPath>
+	  <Company>GKG</Company>
+	  <Copyright>Copyright © GKG 2026</Copyright>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GF_Gereric" Version="7.1.0" />
+    <PackageReference Include="GKG" Version="1.0.0" />
+    <PackageReference Include="Griffins.ImeIOT" Version="7.1.0" />
+    <PackageReference Include="Griffins.ImeIOT.Generic" Version="7.1.0" />
+    <PackageReference Include="Griffins.PF.RichClient" Version="7.1.0" />
+    <PackageReference Include="Griffins.PF.Server" Version="7.1.0" />
+    <PackageReference Include="Newtonsoft.JsonG" Version="7.1.0" />
+    <PackageReference Include="RJCP.SerialPortStream" Version="3.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GKG.ElectronicControl\GKG.ElectronicControl.csproj" />
+    <ProjectReference Include="..\GKG.Vision\GKG.Vision.csproj" />
+  </ItemGroup>
+
+</Project>

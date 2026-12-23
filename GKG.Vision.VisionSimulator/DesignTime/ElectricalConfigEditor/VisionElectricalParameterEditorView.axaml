@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:custom="clr-namespace:GKG.UI;assembly=GKG.UI"
+			 x:Class="GKG.Vision.VisionElectricalParameterEditorView">
+	<UserControl.Styles>
+		<StyleInclude Source="avares://GKG.UI/Styles/Styles.axaml"/>
+		<Style Selector="Button.PrimaryAction">
+			<Setter Property="Background" Value="#1C5ED6"/>
+			<Setter Property="Foreground" Value="#FFF"/>
+			<Setter Property="BorderBrush" Value="#1C5ED6"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="4"/>
+			<Setter Property="Padding" Value="16,8"/>
+			<Setter Property="MinWidth" Value="96"/>
+			<Setter Property="Height" Value="36"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Border Classes="Card">
+		<StackPanel Orientation="Vertical" Spacing="16">
+			<Grid RowDefinitions="Auto,16,Auto">
+				<custom:TextBlockControl ViewModel="{Binding TitleViewModel}" ShowOuterBorder="False" FixWidth="False" />
+				<Border Classes="InnerPanel" Grid.Row="2">
+					<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="360" RowSpacing="12" ColumnSpacing="16">
+						<custom:ComboxControl LabelName="触发模式"
+											  Grid.Row="0" Grid.Column="0"
+											  WidthLevel="Medium"
+											  ShowOuterBorder="False" FixWidth="False"
+											  ViewModel="{Binding TriggerModeComboxViewModel}" />
+						<Button x:Name="ApplyButton" Grid.Row="1" Grid.Column="0" Classes="PrimaryAction" Margin="0,8,0,0" Content="应用电气配置" HorizontalAlignment="Left" />
+					</Grid>
+				</Border>
+			</Grid>
+		</StackPanel>
+	</Border>
+</UserControl>

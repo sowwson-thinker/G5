@@ -1,0 +1,494 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:ui="clr-namespace:Griffins.DesighSystemControl.Controls;assembly=Griffins.DesighSystemControl"
+			 xmlns:visionControl="using:AvaloniaVisionControl"
+			 x:Class="GKG.Vision.VisionRecipeParameterEditorView"
+			 ClipToBounds="True"
+			 HorizontalAlignment="Stretch"
+			 VerticalAlignment="Stretch">
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<StackPanel Spacing="16" Orientation="Vertical">
+
+			<!-- 基本信息 -->
+			<ui:GfBorder Padding="{StaticResource spacer-16}"
+						 BorderBrush="{DynamicResource border-neutral-l1}"
+						 BorderThickness="{StaticResource stroke-thin}"
+						 CornerRadius="{StaticResource radius-8}">
+				<StackPanel Spacing="16" Orientation="Vertical">
+					<StackPanel Spacing="4" Orientation="Vertical">
+						<ui:GfTextBlock Size="HeadingXs"
+										Text="{Binding Title}" />
+						<ui:GfTextBlock Size="BodySm"
+										Intent="Secondary"
+										Text="配方参数配置（Mark 参数 + 2D 检测参数）" />
+					</StackPanel>
+
+					<ui:GfBorder Height="1"
+								 BorderBrush="{DynamicResource border-neutral-l1}"
+								 BorderThickness="0,1,0,0" />
+
+					<Grid ColumnDefinitions="180,*"
+						  RowDefinitions="Auto"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0"
+										Size="BodyBase"
+										Text="标定 CalibrationId"
+										VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Watermark="请输入标定标识"
+									  Text="{Binding CalibrationId, Mode=TwoWay}" />
+					</Grid>
+				</StackPanel>
+			</ui:GfBorder>
+
+			<!-- Mark 参数 -->
+			<ui:GfBorder Padding="{StaticResource spacer-16}"
+						 BorderBrush="{DynamicResource border-neutral-l1}"
+						 BorderThickness="{StaticResource stroke-thin}"
+						 CornerRadius="{StaticResource radius-8}">
+				<StackPanel Spacing="12" Orientation="Vertical">
+					<ui:GfTextBlock Size="BodyBaseStrong"
+									Text="Mark 参数" />
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="模板路径" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Watermark="请输入模板路径"
+									  Text="{Binding MarkModelPath, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="每像素毫米数(mm/px)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkMmPerPixel, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="LightProfileAlias" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkLightProfileAlias, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="曝光值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkExposureValue, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="曝光阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkExposureThreshold, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="对比度值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkContrastValue, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="对比度阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkContrastThreshold, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="红光" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkLightRed, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="绿光" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkLightGreen, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="蓝光" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkLightBlue, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="光源深度" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkLightDepth, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="通过分数" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkScore, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="0" Size="BodyBase" Text="角度范围" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkAngle, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="3" Size="BodyBase" Text="查找比例(%)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkSearchRadio, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="4" Grid.Column="0" Size="BodyBase" Text="匹配模式" VerticalAlignment="Center" />
+						<ui:GfSelect Grid.Row="4" Grid.Column="1"
+									 Size="Medium"
+									 IsFillWidth="True"
+									 ItemsSource="{Binding MatchingModes}"
+									 SelectedIndex="{Binding MarkMatchingModeIndex, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="4" Grid.Column="3" Size="BodyBase" Text="边缘黑白阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="4" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkEdgeBWThreshold, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="边缘长度阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkEdgeLengthThreshold, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="平均灰度取值方式" VerticalAlignment="Center" />
+						<ui:GfSelect Grid.Row="0" Grid.Column="4"
+									 Size="Medium"
+									 IsFillWidth="True"
+									 ItemsSource="{Binding AverageGrayModes}"
+									 SelectedIndex="{Binding MarkAverageGrayModeIndex, Mode=TwoWay}" />
+
+						<ui:GfCheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+									   Size="Medium"
+									   Content="启用平均灰度值筛选"
+									   IsChecked="{Binding MarkAverageGrayEnabled, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="平均灰度标准值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkAverageGrayValue, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="灰度上下限比例" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkAverageGrayLimitRadio, Mode=TwoWay}" />
+						<ui:GfCheckBox Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2"
+									   Size="Medium"
+									   Content="矩形 Mark"
+									   IsChecked="{Binding MarkBlobIsRectangle, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+
+						
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="开启 Blob 定位" VerticalAlignment="Center" />
+
+						<ui:GfSwitch Grid.Row="0" Grid.Column="1"  
+									 Size="Small"
+									 HorizontalAlignment="Left"
+									 Content=""
+									 IsChecked="{Binding MarkBlobEnabled, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="低阈值最小值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobLowThresholdMin, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="低阈值最大值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobLowThresholdMax, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="高阈值最小值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobHighThresholdMin, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="高阈值最大值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobHighThresholdMax, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="0" Size="BodyBase" Text="检测直径(mm)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobDetectDiameter, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="3" Size="BodyBase" Text="杂质过滤" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobNoiseFilter, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="4" Grid.Column="0" Size="BodyBase" Text="目标缝合" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="4" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobTargetSewing, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="4" Grid.Column="3" Size="BodyBase" Text="上下限比例(%)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="4" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobLimitRadio, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*"
+						  RowDefinitions="Auto"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="圆度(0-1)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding MarkBlobRoundness, Mode=TwoWay}" />
+					</Grid>
+				</StackPanel>
+			</ui:GfBorder>
+
+			<!-- 2D 检测参数 -->
+			<ui:GfBorder Padding="{StaticResource spacer-16}"
+						 BorderBrush="{DynamicResource border-neutral-l1}"
+						 BorderThickness="{StaticResource stroke-thin}"
+						 CornerRadius="{StaticResource radius-8}">
+				<StackPanel Spacing="12" Orientation="Vertical">
+					<ui:GfTextBlock Size="BodyBaseStrong"
+									Text="2D 检测参数" />
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="模板路径" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobModelPath, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="LightProfileAlias" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobLightProfileAlias, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="曝光值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobExposureValue, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="曝光阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobExposureThreshold, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="对比度值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobContrastValue, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="对比度阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobContrastThreshold, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="0" Size="BodyBase" Text="红光" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobLightRed, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="3" Size="BodyBase" Text="绿光" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobLightGreen, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="蓝光" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobLightBlue, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="光源深度" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobLightDepth, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="低阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobLowThreshold, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="高阈值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobHighThreshold, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="矩形度(0-1)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobRectangularity, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="极性" VerticalAlignment="Center" />
+						<ui:GfSelect Grid.Row="2" Grid.Column="4"
+									 Size="Medium"
+									 IsFillWidth="True"
+									 ItemsSource="{Binding Polarities}"
+									 SelectedIndex="{Binding BlobPolarityIndex, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="一维测量" VerticalAlignment="Center" />
+
+						<ui:GfSwitch Grid.Row="0" Grid.Column="1"  
+									 Size="Small"
+									 HorizontalAlignment="Left"
+									 Content=""
+									 IsChecked="{Binding BlobOneDMeasurementEnabled, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="杂质处理" VerticalAlignment="Center" />
+						<ui:GfSwitch Grid.Row="0" Grid.Column="4"  
+									 Size="Small"
+									 HorizontalAlignment="Left"
+									 Content=""
+									 IsChecked="{Binding BlobNoiseFilterEnabled, Mode=TwoWay}" />
+						 
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="面积筛选" VerticalAlignment="Center" />
+						<ui:GfSwitch Grid.Row="1" Grid.Column="1"  
+									 Size="Small"
+									 HorizontalAlignment="Left"
+									 Content=""
+									 IsChecked="{Binding BlobAreaFilteringEnabled, Mode=TwoWay}" />
+
+						
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="填充孔洞" VerticalAlignment="Center" />
+						<ui:GfSwitch Grid.Row="1" Grid.Column="4"  
+									 Size="Small"
+									 HorizontalAlignment="Left"
+									 Content=""
+									 IsChecked="{Binding BlobFillHolesEnabled, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="杂质过滤值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobNoiseFilterValue, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="目标缝合值" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobTargetSewingValue, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid ColumnDefinitions="180,*,48,180,*"
+						  RowDefinitions="Auto,Auto,Auto,Auto"
+						  RowSpacing="12"
+						  ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="0" Size="BodyBase" Text="最小面积" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobAreaFilteringMinValue, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="0" Grid.Column="3" Size="BodyBase" Text="最大面积" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="0" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobAreaFilteringMaxValue, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="0" Size="BodyBase" Text="通过条件类型" VerticalAlignment="Center" />
+						<ui:GfSelect Grid.Row="1" Grid.Column="1"
+									 Size="Medium"
+									 IsFillWidth="True"
+									 ItemsSource="{Binding PassTypes}"
+									 SelectedIndex="{Binding BlobPassTypeIndex, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="1" Grid.Column="3" Size="BodyBase" Text="条件下限" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="1" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobPassMin, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="0" Size="BodyBase" Text="条件上限" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobPassMax, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="2" Grid.Column="3" Size="BodyBase" Text="最大缺胶面积(px²)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="2" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobMaxMissingArea, Mode=TwoWay}" />
+
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="0" Size="BodyBase" Text="最大断胶数量" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="1"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobMaxBreakCount, Mode=TwoWay}" />
+						<ui:GfTextBlock Grid.Row="3" Grid.Column="3" Size="BodyBase" Text="最大断胶长度(px)" VerticalAlignment="Center" />
+						<ui:GfTextBox Grid.Row="3" Grid.Column="4"
+									  Size="Medium"
+									  IsFillWidth="True"
+									  Text="{Binding BlobMaxBreakLength, Mode=TwoWay}" />
+					</Grid>
+				</StackPanel>
+			</ui:GfBorder>
+
+			<!-- 图像与 ROI 预览 -->
+			<ui:GfBorder Padding="{StaticResource spacer-16}"
+						 BorderBrush="{DynamicResource border-neutral-l1}"
+						 BorderThickness="{StaticResource stroke-thin}"
+						 CornerRadius="{StaticResource radius-8}">
+				<StackPanel Spacing="12" Orientation="Vertical">
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+						<ui:GfTextBlock Grid.Column="0"
+										Size="BodyBaseStrong"
+										Text="图像与 ROI 预览"
+										VerticalAlignment="Center" />
+						<ui:GfButton Grid.Column="1"
+									 x:Name="LoadPreviewButton"
+									 Content="加载本地图像"
+									 Intent="Secondary"
+									 Size="Medium"
+									 VerticalAlignment="Center" />
+					</Grid>
+					<ui:GfTextBlock Size="BodySm"
+									Intent="Secondary"
+									TextWrapping="Wrap"
+									Text="此处编辑产品配方明确的期望胶路区域（纯像素坐标）；不会把普通搜索 ROI 自动当作期望胶面。" />
+					<visionControl:CtlOnlyShowImage x:Name="RecipeImageControl"
+													Height="420"
+													IsElementEditingEnabled="True" />
+				</StackPanel>
+			</ui:GfBorder>
+
+			<ui:GfButton x:Name="ApplyButton"
+						 Content="应用配方配置"
+						 Intent="Brand"
+						 Size="Medium"
+						 HorizontalAlignment="Left" />
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

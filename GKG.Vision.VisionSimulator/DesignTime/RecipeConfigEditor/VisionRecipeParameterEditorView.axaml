@@ -1,0 +1,382 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:custom="clr-namespace:GKG.UI;assembly=GKG.UI"
+			 x:Class="GKG.Vision.VisionRecipeParameterEditorView">
+	<UserControl.Styles>
+		<StyleInclude Source="avares://GKG.UI/Styles/Styles.axaml"/>
+		<Style Selector="Button.PrimaryAction">
+			<Setter Property="Background" Value="#1C5ED6"/>
+			<Setter Property="Foreground" Value="#FFF"/>
+			<Setter Property="BorderBrush" Value="#1C5ED6"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="4"/>
+			<Setter Property="Padding" Value="16,8"/>
+			<Setter Property="MinWidth" Value="96"/>
+			<Setter Property="Height" Value="36"/>
+		</Style>
+	</UserControl.Styles>
+
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<Border Classes="Card" Margin="12">
+			<StackPanel Orientation="Vertical" Spacing="16">
+				<Grid RowDefinitions="Auto,16,Auto">
+					<!--<custom:TextBlockControl ViewModel="{Binding TitleViewModel}" ShowOuterBorder="False" FixWidth="False" />-->
+					<!--<custom:TextBlockControl ViewModel="{Binding SubtitleViewModel}" ShowOuterBorder="False" FixWidth="False" />-->
+					<custom:TextBlockControl ViewModel="{Binding MarkHeaderViewModel}" ShowOuterBorder="False" FixWidth="False" />
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto" ColumnDefinitions="360,410" ColumnSpacing="30">
+							<custom:NumericControl LabelName="每像素毫米数(mm/px)"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkMmPerPixelNumericViewModel}" />
+							<custom:PathInputControl LabelName="模板路径"
+													 Grid.Row="0" Grid.Column="1"
+													 WidthLevel="Medium"
+													 ShowOuterBorder="False" FixWidth="False"
+													 ViewModel="{Binding MarkModelPathInputViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding MarkCameraHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:NumericControl LabelName="曝光值"
+												   Grid.Row="0" Grid.Column="0"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkExposureValueNumericViewModel}" />
+							<custom:NumericControl LabelName="曝光阈值"
+												   Grid.Row="0" Grid.Column="1"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkExposureThresholdNumericViewModel}" />
+							<custom:NumericControl LabelName="对比度值"
+												   Grid.Row="1" Grid.Column="0"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkContrastValueNumericViewModel}" />
+							<custom:NumericControl LabelName="对比度阈值"
+												   Grid.Row="1" Grid.Column="1"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkContrastThresholdNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding MarkLightHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:NumericControl LabelName="红光"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkLightRedNumericViewModel}" />
+							<custom:NumericControl LabelName="绿光"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkLightGreenNumericViewModel}" />
+							<custom:NumericControl LabelName="蓝光"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkLightBlueNumericViewModel}" />
+							<custom:NumericControl LabelName="光源深度"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkLightDepthNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding MarkScriptHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="360,360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:ComboxControl LabelName="匹配模式"
+												  WidthLevel="Medium"
+												  Grid.Row="0" Grid.Column="0"
+												  ShowOuterBorder="False" FixWidth="False"
+												  ViewModel="{Binding MarkMatchingModeComboxViewModel}" />
+							<custom:ComboxControl LabelName="平均灰度取值方式"
+												  WidthLevel="Medium"
+												  Grid.Row="0" Grid.Column="1"
+												  ShowOuterBorder="False" FixWidth="False"
+												  ViewModel="{Binding MarkAverageGrayModeComboxViewModel}" />
+							<custom:ToggleSwitchControl LabelName="启用平均灰度值筛选"
+														WidthLevel="Medium"
+														Grid.Row="0" Grid.Column="2"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding MarkAverageGrayEnabledToggleSwitchViewModel}" />
+							<custom:NumericControl LabelName="通过分数"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkScoreNumericViewModel}" />
+							<custom:NumericControl LabelName="角度范围"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkAngleNumericViewModel}" />
+							<custom:NumericControl LabelName="查找比例(%)"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="2"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkSearchRadioNumericViewModel}" />
+							<custom:NumericControl LabelName="边缘黑白阈值"
+												   WidthLevel="Medium"
+												   Grid.Row="2" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkEdgeBWThresholdNumericViewModel}" />
+							<custom:NumericControl LabelName="边缘长度阈值"
+												   Grid.Row="2" Grid.Column="1"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkEdgeLengthThresholdNumericViewModel}" />
+							<custom:NumericControl LabelName="平均灰度标准值"
+												   Grid.Row="2" Grid.Column="2"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkAverageGrayValueNumericViewModel}" />
+							<custom:NumericControl LabelName="灰度上下限比例"
+												   Grid.Row="3" Grid.Column="0"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding MarkAverageGrayLimitRadioNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding BlobMarkHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="360,360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:ToggleSwitchControl LabelName="开启 Blob 定位"
+														WidthLevel="Medium"
+														Grid.Row="0" Grid.Column="0"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding MarkBlobEnabledToggleSwitchViewModel}" />
+							<custom:ToggleSwitchControl LabelName="矩形 Mark"
+														WidthLevel="Medium"
+														Grid.Row="0" Grid.Column="1"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding MarkBlobIsRectangleToggleSwitchViewModel}" />
+							<custom:NumericControl LabelName="低阈值最小值"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="0" Grid.Column="2"
+												   ViewModel="{Binding MarkBlobLowThresholdMinNumericViewModel}" />
+							<custom:NumericControl LabelName="低阈值最大值"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="1" Grid.Column="0"
+												   ViewModel="{Binding MarkBlobLowThresholdMaxNumericViewModel}" />
+							<custom:NumericControl LabelName="高阈值最小值"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="1" Grid.Column="1"
+												   ViewModel="{Binding MarkBlobHighThresholdMinNumericViewModel}" />
+							<custom:NumericControl LabelName="高阈值最大值"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="1" Grid.Column="2"
+												   ViewModel="{Binding MarkBlobHighThresholdMaxNumericViewModel}" />
+							<custom:NumericControl LabelName="检测直径(mm)"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="2" Grid.Column="0"
+												   ViewModel="{Binding MarkBlobDetectDiameterNumericViewModel}" />
+							<custom:NumericControl LabelName="杂质过滤"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="2" Grid.Column="1"
+												   ViewModel="{Binding MarkBlobNoiseFilterNumericViewModel}" />
+							<custom:NumericControl LabelName="目标缝合"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="2" Grid.Column="2"
+												   ViewModel="{Binding MarkBlobTargetSewingNumericViewModel}" />
+							<custom:NumericControl LabelName="上下限比例(%)"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="3" Grid.Column="0"
+												   ViewModel="{Binding MarkBlobLimitRadioNumericViewModel}" />
+							<custom:NumericControl LabelName="圆度(0-1)"
+												   WidthLevel="Medium"
+												   ShowOuterBorder="False" FixWidth="False"
+												   Grid.Row="3" Grid.Column="1"
+												   ViewModel="{Binding MarkBlobRoundnessNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding BlobHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto" ColumnDefinitions="410" ColumnSpacing="30" RowSpacing="12">
+							<custom:PathInputControl LabelName="模板路径"
+													 WidthLevel="Medium"
+													 ShowOuterBorder="False" FixWidth="False"
+													 ViewModel="{Binding BlobModelPathInputViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding BlobCameraHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:NumericControl LabelName="曝光值"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobExposureValueNumericViewModel}" />
+							<custom:NumericControl LabelName="曝光阈值"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobExposureThresholdNumericViewModel}" />
+							<custom:NumericControl LabelName="对比度值"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobContrastValueNumericViewModel}" />
+							<custom:NumericControl LabelName="对比度阈值"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobContrastThresholdNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding BlobLightHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:NumericControl LabelName="红光"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobLightRedNumericViewModel}" />
+							<custom:NumericControl LabelName="绿光"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobLightGreenNumericViewModel}" />
+							<custom:NumericControl LabelName="蓝光"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobLightBlueNumericViewModel}" />
+							<custom:NumericControl LabelName="光源深度"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobLightDepthNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding BlobScriptHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="360,360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:ToggleSwitchControl LabelName="一维测量"
+														WidthLevel="Medium"
+														Grid.Row="0" Grid.Column="0"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding BlobOneDMeasurementEnabledToggleSwitchViewModel}" />
+							<custom:ToggleSwitchControl LabelName="杂质处理"
+														WidthLevel="Medium"
+														Grid.Row="0" Grid.Column="1"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding BlobNoiseFilterEnabledToggleSwitchViewModel}" />
+							<custom:ToggleSwitchControl LabelName="面积筛选"
+														WidthLevel="Medium"
+														Grid.Row="0" Grid.Column="2"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding BlobAreaFilteringEnabledToggleSwitchViewModel}" />
+							<custom:ToggleSwitchControl LabelName="填充孔洞"
+														WidthLevel="Medium"
+														Grid.Row="1" Grid.Column="0"
+														ShowOuterBorder="False" FixWidth="False"
+														ViewModel="{Binding BlobFillHolesEnabledToggleSwitchViewModel}" />
+							<custom:ComboxControl LabelName="极性"
+												  WidthLevel="Medium"
+												  Grid.Row="1" Grid.Column="1"
+												  ShowOuterBorder="False" FixWidth="False"
+												  ViewModel="{Binding BlobPolarityComboxViewModel}" />
+							<custom:NumericControl LabelName="低阈值"
+												   WidthLevel="Medium"
+												   Grid.Row="1" Grid.Column="2"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobLowThresholdNumericViewModel}" />
+							<custom:NumericControl LabelName="高阈值"
+												   WidthLevel="Medium"
+												   Grid.Row="2" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobHighThresholdNumericViewModel}" />
+							<custom:NumericControl LabelName="矩形度(0-1)"
+												   WidthLevel="Medium"
+												   Grid.Row="2" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobRectangularityNumericViewModel}" />
+							<custom:NumericControl LabelName="杂质过滤值"
+												   WidthLevel="Medium"
+												   Grid.Row="2" Grid.Column="2"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobNoiseFilterValueNumericViewModel}" />
+							<custom:NumericControl LabelName="目标缝合值"
+												   WidthLevel="Medium"
+												   Grid.Row="3" Grid.Column="0"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobTargetSewingValueNumericViewModel}" />
+							<custom:NumericControl LabelName="最小面积"
+												   WidthLevel="Medium"
+												   Grid.Row="3" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobAreaFilteringMinValueNumericViewModel}" />
+							<custom:NumericControl LabelName="最大面积"
+												   WidthLevel="Medium"
+												   Grid.Row="3" Grid.Column="2"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobAreaFilteringMaxValueNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Grid RowDefinitions="Auto,16,Auto">
+					<custom:TextBlockControl ViewModel="{Binding PassHeaderViewModel}" ShowOuterBorder="False" FixWidth="False"/>
+					<Border Classes="InnerPanel" Grid.Row="2">
+						<Grid RowDefinitions="Auto" ColumnDefinitions="360,360,360" ColumnSpacing="30" RowSpacing="12">
+							<custom:ComboxControl LabelName="通过条件类型"
+												  WidthLevel="Medium"
+												  Grid.Row="0" Grid.Column="0"
+												  ShowOuterBorder="False" FixWidth="False"
+												  ViewModel="{Binding BlobPassTypeComboxViewModel}" />
+							<custom:NumericControl LabelName="条件下限"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="1"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobPassMinNumericViewModel}" />
+							<custom:NumericControl LabelName="条件上限"
+												   WidthLevel="Medium"
+												   Grid.Row="0" Grid.Column="2"
+												   ShowOuterBorder="False" FixWidth="False"
+												   ViewModel="{Binding BlobPassMaxNumericViewModel}" />
+						</Grid>
+					</Border>
+				</Grid>
+
+				<Button x:Name="ApplyButton" Classes="PrimaryAction" Margin="0,8,0,0" Content="应用配方配置" HorizontalAlignment="Left" />
+			</StackPanel>
+		</Border>
+	</ScrollViewer>
+</UserControl>

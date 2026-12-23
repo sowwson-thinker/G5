@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- 对方工程目标为 net9.0-windows；本仓库统一为 net9.0。 -->
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GKG.Vision\GKG.Vision.csproj" />
+    <ProjectReference Include="..\GKG.Vision.GVision\GKG.Vision.GVision.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup>
+    <!-- 对方工程（Vision 源码包 984879b）目标为 net9.0-windows；本仓库统一为 net9.0，
+         避免引用方连锁改 TFM。部署到主控由 OutputPath 直接完成。 -->
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>annotations</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 视觉链路只在 Windows 上运行；本仓库统一 net9.0，故关闭平台兼容性告警。 -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+    <VisionPluginDeployPath>F:\Griffins7.1\Bin\Share\Vision\</VisionPluginDeployPath>
+	  <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <OutputPath>F:\Griffins7.1\Bin\Share\Vision</OutputPath>
+	  <Private>False</Private>
+	  <Company>GKG</Company>
+	  <Copyright>Copyright © GKG 2026</Copyright>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.11" />
+    <PackageReference Include="AvaloniaVisionControl" Version="1.0.0.1" />
+    <PackageReference Include="GKG" Version="1.0.0" />
+    <PackageReference Include="GKG.ElectronicControl" Version="1.0.0" />
+    <PackageReference Include="Griffins.DesighSystemControl" Version="7.1.0" />
+    <PackageReference Include="Griffins.ImeIOT.Generic" Version="7.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GKG.Vision\GKG.Vision.csproj" />
+    <ProjectReference Include="..\ShareMemRPCLite\GKG.ShareMemRPCLite.Net9.csproj" />
+  </ItemGroup>
+
+</Project>

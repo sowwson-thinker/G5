@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <Company>GKG</Company>
+	  <Copyright>Copyright © GKG 2026</Copyright>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+	  <TargetFramework>net9.0</TargetFramework>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <Nullable>enable</Nullable>
+	  <PackageOutputPath>F:\GriffinsLocalpackages\Griffins</PackageOutputPath>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <OutputPath>F:\Griffins7.1\Dlls\GKG</OutputPath>
+	  <AssemblyVersion>1.0.0.1</AssemblyVersion>
+	  <FileVersion>1.0.0.1</FileVersion>
+	  <AssemblyDescription>GKG离线编程</AssemblyDescription>
+	  <AssemblyTitle>GKG离线编程</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GKG" Version="1.0.0" />
+    <PackageReference Include="GKG.Vision" Version="1.0.0" />
+    <PackageReference Include="Griffins" Version="7.1.0" />
+    <PackageReference Include="Newtonsoft.JsonG" Version="7.1.0" />
+  </ItemGroup>
+
+</Project>
